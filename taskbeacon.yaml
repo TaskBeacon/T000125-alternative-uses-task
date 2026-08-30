@@ -1,0 +1,23 @@
+id: T000125
+slug: alternative-uses-task
+title: Alternative Uses Task
+acquisition: behavior
+variant: baseline
+license: MIT
+language: Chinese
+canonical: true
+cognitive_domain:
+- creativity
+- divergent-thinking
+maturity: smoke_tested
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: psyflow
+  entrypoint: main.py
+evidence:
+- https://doi.org/10.3389/fnhum.2014.00827
+maintainer:
+- TaskBeacon

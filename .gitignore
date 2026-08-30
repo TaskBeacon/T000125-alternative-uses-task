@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/outputs/*
+!/outputs/.gitkeep
+/coding_private/
+.pytest_cache/
+.mypy_cache/
+.venv/

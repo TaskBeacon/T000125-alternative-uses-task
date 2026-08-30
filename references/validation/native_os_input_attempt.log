@@ -1,0 +1,13 @@
+Exception in thread Thread-3 (enter):
+Traceback (most recent call last):
+  File "D:\Python310\lib\threading.py", line 1016, in _bootstrap_inner
+    self.run()
+  File "D:\Python310\lib\threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+  File "E:\Taskbeacon\T000125-alternative-uses-task\tests\native_entry_check.py", line 42, in enter
+    time.sleep(.6);key(0x20)
+  File "E:\Taskbeacon\T000125-alternative-uses-task\tests\native_entry_check.py", line 26, in key
+    send(vk=vk);send(vk=vk,flags=2)
+  File "E:\Taskbeacon\T000125-alternative-uses-task\tests\native_entry_check.py", line 24, in send
+    assert ctypes.windll.user32.SendInput(1,ctypes.byref(value),ctypes.sizeof(INPUT))==1
+AssertionError

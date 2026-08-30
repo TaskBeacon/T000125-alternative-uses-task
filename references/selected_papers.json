@@ -1,0 +1,27 @@
+[
+  {
+    "id": "S2014",
+    "title": "Training creative cognition: adolescence as a flexible period for improving creativity",
+    "authors": [],
+    "year": 2014,
+    "journal": "Frontiers in Human Neuroscience",
+    "doi_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4212808/",
+    "citation_count": 0,
+    "is_high_impact": false,
+    "open_access": true,
+    "used_for": [
+      "primary_protocol_source",
+      "task_workflow",
+      "stimulus_specification",
+      "timing_parameters"
+    ],
+    "parameter_bindings": {},
+    "notes": "Original Frontiers full methods verified doi10.3389/fnhum.2014.00827. Citation count unknown, zero is tool default not verified count. Provided-source-first; 120s training adaptation.",
+    "source_kind": "url",
+    "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4212808/",
+    "attachments": {
+      "paper_pdf": null,
+      "methods_path": null
+    }
+  }
+]

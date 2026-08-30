@@ -1,0 +1,43 @@
+{
+  "task_path": "E:\\Taskbeacon\\T000125-alternative-uses-task",
+  "status": "fail",
+  "max_retries": 0,
+  "contracts_version": "v0.2.0",
+  "attempts": [
+    {
+      "attempt": 1,
+      "timestamp": "2026-08-30T18:28:32Z",
+      "contracts_version": "v0.2.0",
+      "gates": [
+        {
+          "cmd": [
+            "D:\\Python310\\python.exe",
+            "E:\\Taskbeacon\\skills\\task-build\\scripts\\check_task_standard.py",
+            "--task-path",
+            "E:\\Taskbeacon\\T000125-alternative-uses-task"
+          ],
+          "cwd": "E:\\Taskbeacon\\T000125-alternative-uses-task",
+          "returncode": 0,
+          "stdout": "[task-build] task=E:\\Taskbeacon\\T000125-alternative-uses-task\n[task-build] PASS\n[task-build] WARN\n  - README.md missing recommended heading: ### a. Subject Info\n  - README.md missing recommended heading: ### b. Window Settings\n  - README.md missing recommended heading: ### c. Stimuli\n  - README.md missing recommended heading: ### d. Timing\n",
+          "stderr": "",
+          "gate": "standard"
+        },
+        {
+          "cmd": [
+            "psyflow-qa",
+            "E:\\Taskbeacon\\T000125-alternative-uses-task",
+            "--config",
+            "config/config_qa.yaml",
+            "--no-maturity-update"
+          ],
+          "cwd": "E:\\Taskbeacon",
+          "returncode": 1,
+          "stdout": "[INFO] Created output directory: ./outputs/human\n[INFO] Settings saved to E:\\Taskbeacon\\T000125-alternative-uses-task\\outputs\\qa\\settings.json\n[MockTrigger] Sent code: 1\n2.2715 \tWARNING \tMonitor specification not found. Creating a temporary one...\n0.1288 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(26.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='pix', win=Window(...), wrapWidth=1080)\n0.1380 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(28.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='\u4e0b\u4e00\u4ef6\u7269\u54c1\\n\\n\u51c6\u5907\u597d\u540e\u6309\u7a7a\u683c\u952e\u5f00\u59cb\u4e24\u5206\u949f\u7684\u7528\u9014\u751f\u6210\u3002', units='pix', win=Window(...), wrapWidth=1080)\n0.1466 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(42.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([  0., 260.]), rgb=UNKNOWN, text='{object_name}', units='pix', win=Window(...), wrapWidth=1080)\n0.1608 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(24.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([  0., 195.]), rgb=UNKNOWN, text='\u8bf7\u4e3a\u8fd9\u4ef6\u7269\u54c1\u60f3\u51fa\u4e0d\u5e38\u89c1\u4f46\u53ef\u884c\u7684\u7528\u9014', units='pix', win=Window(...), wrapWidth=1080)\n0.1705 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(22.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([   0., -220.]), rgb=UNKNOWN, text='\u4e0d\u540c\u7528\u9014\u7528\u5206\u53f7\u9694\u5f00\uff1b\u4e24\u5206\u949f\u540e\u81ea\u52a8\u4fdd\u5b58\u5f53\u524d\u6587\u5b57', units='pix', win=Window(...), wrapWidth=1080)\n0.2170 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(28.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text='\u672c\u4ef6\u7269\u54c1\u7684\u6587\u5b57\u5df2\u4fdd\u5b58\u3002', units='pix', win=Window(...), wrapWidth=1080)\n0.2335 \tEXP \tCreated unnamed TextStim = TextStim(__class__=<class 'psychopy.visual.text.TextStim'>, alignHoriz=method-wrapper(...), alignText='center', alignVert=method-wrapper(...), anchorHoriz='center', anchorVert='center', antialias=True, autoDraw=False, autoLog=True, bold=False, color=array([-1., -1., -1.]), colorSpace='rgb', contrast=1.0, depth=0, draggable=False, flipHoriz=False, flipVert=False, font='SimHei', fontFiles=[], height=np.float64(28.0), italic=False, languageStyle='LTR', name='unnamed TextStim', opacity=1.0, ori=0.0, pos=array([0., 0.]), rgb=UNKNOWN, text=str(...), units='pix', win=Window(...), wrapWidth=1080)\n0.2344 \tDATA \t[TriggerRuntime] {'type': 'trigger_planned', 'emit_id': 1, 'when': 'now', 'on_flip': False, 't_planned': 1788114518.268825, 'driver': 'mock', 'event_name': None, 'code': 1, 'payload_len': None, 'pulse_width_ms': None, 'reset_code': None, 'meta': {}}\n0.2346 \tDATA \t[TriggerRuntime] {'type': 'trigger_executed', 'emit_id': 1, 'when': 'now', 'on_flip': False, 't_planned': 1788114518.268825, 't_flip': None, 't_sent': 1788114518.268825, 'driver': 'mock', 'event_name': None, 'code': 1, 'payload_len': None, 'pulse_width_ms': None, 'reset_code': None, 'meta': {}, 'error': None}\n0.2461 \tWARNING \tStopping key buffers but this could be dangerous ifother keyboards rely on the same.\n[psyflow-qa] FAIL RUNTIME_EXCEPTION: Task QA runtime exited with non-zero code: 1\n[psyflow-qa] Report: E:\\Taskbeacon\\T000125-alternative-uses-task\\outputs\\qa\\qa_report.json\n",
+          "stderr": "Traceback (most recent call last):\n  File \"E:\\Taskbeacon\\T000125-alternative-uses-task\\main.py\", line 53, in <module>\n    main()\n  File \"E:\\Taskbeacon\\T000125-alternative-uses-task\\main.py\", line 49, in main\n    run(parse_task_run_options(task_root=Path(__file__).resolve().parent,description='Alternative Uses Task',\n  File \"E:\\Taskbeacon\\T000125-alternative-uses-task\\main.py\", line 34, in run\n    StimUnit('instruction',win,kb,runtime=trigger_runtime).add_stim(stim_bank.get('instruction')).wait_and_continue(\nTypeError: StimUnit.wait_and_continue() got an unexpected keyword argument 'onset_trigger'\n",
+          "gate": "qa"
+        }
+      ],
+      "fixes": []
+    }
+  ]
+}

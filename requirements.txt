@@ -1,0 +1,3 @@
+# The Unicode text-commit repair is required; older releases may not include it.
+psyflow @ git+https://github.com/TaskBeacon/psyflow.git@43e52fbfb5900e894d51ee7551cae971bb01f34e
+psychopy==2025.2.4

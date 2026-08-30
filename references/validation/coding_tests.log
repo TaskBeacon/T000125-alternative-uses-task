@@ -1,0 +1,11 @@
+test_blinding_and_pending (test_coding.CodingTests) ... ok
+test_disagreement_and_third_person (test_coding.CodingTests) ... ok
+test_independent_metrics_and_empty (test_coding.CodingTests) ... ok
+test_missing_same_identity_and_text_tamper_rejected (test_coding.CodingTests) ... ok
+test_semantic_duplicates_invalid_links (test_coding.CodingTests) ... ok
+test_small_rating_differences_averaged (test_coding.CodingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.123s
+
+OK

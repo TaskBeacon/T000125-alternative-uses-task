@@ -1,0 +1,180 @@
+subinfo_fields:
+- name: subject_id
+  type: int
+  constraints:
+    min: 101
+    max: 999
+    digits: 3
+subinfo_mapping:
+  subject_id: 被试编号（3位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: '{field} 输入无效'
+window:
+  size:
+  - 1280
+  - 800
+  units: pix
+  screen: 0
+  bg_color: white
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 60
+task:
+  task_name: Alternative Uses Task
+  save_path: ./outputs/human
+  language: Chinese
+  voice_enabled: false
+  voice_name: zh-CN-YunyangNeural
+  total_blocks: 1
+  total_trials: 3
+  conditions:
+  - brick
+  - tin_can
+  - towel
+  condition_weights: null
+  key_list:
+  - space
+  continue_key: space
+  seed_mode: same_across_sub
+  overall_seed: 125031
+  response_mode: text
+  hide_cursor: false
+  delta: 0.0
+  object_names:
+    brick: 砖头
+    tin_can: 空铁罐
+    towel: 毛巾
+  trial_per_block: 3
+  generation_keys:
+  - return
+timing:
+  generation_duration: 120.0
+  saved_duration: 1.0
+stimuli:
+  instruction:
+    type: text
+    font: SimHei
+    text: '物品替代用途生成
+
+
+      每页会出现一种普通物品，请想出尽可能多的、不常见但可行的用途。
+
+      请描述怎样使用，不要只列出物品的特征，也不要重复同一种用途。
+
+
+      每件物品有两分钟。请把每种用途写清楚，用分号“；”隔开。
+
+      计时期间可以修改，时间到后会自动保存当前文字。
+
+      没有想法时可以留空；不会显示对错或创造力分数。
+
+
+      请先确认已切换到可用的中文输入法。共三件物品，中间可以休息。
+
+      请勿填写姓名或其他个人信息。按空格键继续。'
+    color: black
+    height: 26
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  ready:
+    type: text
+    font: SimHei
+    text: '下一件物品
+
+
+      准备好后按空格键开始两分钟的用途生成。'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  object_prompt:
+    type: text
+    font: SimHei
+    text: '{object_name}'
+    color: black
+    height: 42
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 260
+  generation_hint:
+    type: text
+    font: SimHei
+    text: 请为这件物品想出不常见但可行的用途
+    color: black
+    height: 24
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 195
+  entry_hint:
+    type: text
+    font: SimHei
+    text: 不同用途用分号隔开；两分钟后自动保存当前文字
+    color: black
+    height: 22
+    wrapWidth: 1080
+    pos:
+    - 0
+    - -220
+  editor:
+    type: textbox
+    text: ''
+    font: SimHei
+    color: black
+    pos:
+    - 0
+    - -10
+    size:
+    - 1050
+    - 280
+    letterHeight: 26
+    alignment: left
+    editable: true
+    fillColor: white
+    borderColor: '#777777'
+    borderWidth: 1
+  saved:
+    type: text
+    font: SimHei
+    text: 本件物品的文字已保存。
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+  good_bye:
+    type: text
+    font: SimHei
+    text: '任务完成，谢谢参与。
+
+
+      回答将由人工独立评阅，此处不显示创造力评分。
+
+      按空格键结束并保存数据。'
+    color: black
+    height: 28
+    wrapWidth: 1080
+    pos:
+    - 0
+    - 0
+triggers:
+  map:
+    experiment_start: 1
+    generation_onset: 20
+    generation_no_return_timeout: 21
+    saved_onset: 30
+    experiment_end: 99
+  driver:
+    type: mock
+  policy:
+    strict: false
+  timing:
+    post_delay_s: 0.0

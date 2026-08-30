@@ -1,0 +1,28 @@
+task_id: T000125
+generated_at: '2026-08-30T18:21:11Z'
+selection_policy: provided_source_plus_supporting_literature
+citation_threshold: 100
+papers:
+- id: S2014
+  title: 'Training creative cognition: adolescence as a flexible period for improving
+    creativity'
+  authors:
+  - Claire E. Stevenson
+  - Sietske W. Kleibeuker
+  - Carsten K. W. de Dreu
+  - Eveline A. Crone
+  year: 2014
+  journal: Frontiers in Human Neuroscience
+  doi_or_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4212808/
+  citation_count: null
+  is_high_impact: false
+  open_access: true
+  used_for:
+  - primary_protocol_source
+  - task_workflow
+  - stimulus_specification
+  - timing_parameters
+  parameter_bindings: {}
+  notes: Original Frontiers full methods verified doi10.3389/fnhum.2014.00827. Citation
+    count unknown, zero is tool default not verified count. Provided-source-first;
+    120s training adaptation.
