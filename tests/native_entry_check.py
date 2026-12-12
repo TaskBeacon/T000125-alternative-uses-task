@@ -6,12 +6,15 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from pyglet.window import key
 from psyflow import TaskSettings,StimBank,StimUnit,initialize_exp,initialize_triggers,load_config,context_from_config,runtime_context
 from src.run_trial import run_trial
+from src.utils import prepare_protocol
 root=Path(__file__).resolve().parents[1]
 out=root/'references/validation';out.mkdir(parents=True,exist_ok=True)
 cfg=load_config(str(root/'config/config_qa.yaml'))
 ctx=context_from_config(task_dir=root,config=cfg,mode='qa')
 with runtime_context(ctx):
-    settings=TaskSettings.from_dict(cfg['task_config']);settings.add_subinfo({'subject_id':999})
+    settings=TaskSettings.from_dict(cfg['task_config'])
+    prepare_protocol(settings,cfg['raw'],'qa')
+    settings.add_subinfo({'subject_id':999})
     settings.generation_duration=5.;settings.saved_duration=.1;settings.triggers=cfg['trigger_config']
     settings.synthetic_text_by_object={}
     win,kb=initialize_exp(settings);bank=StimBank(win,cfg['stim_config']).preload_all()

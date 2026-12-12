@@ -8,9 +8,12 @@ from src.utils import pending_outcome,split_ideas
 class CodingTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
-        self.folder=pack([dict(subject_id='SECRET_SUBJECT',group='SECRET_GROUP',trial_id=4,
+        # In-memory synthetic examples shaped like research exports.
+        common=dict(subject_id='711',group='SECRET_GROUP',schedule_seed=125031,requested_duration_s=120,
+                    run_mode='human',synthetic_fixture=False,coding_status='pending_human_review')
+        self.folder=pack([dict(**common,trial_id=2,condition='brick',submitted_segment_count=4,
             object_name='砖头',generation_response_text='压住纸张；垫高花盆；压住纸张；飞到月球'),
-            dict(object_name='毛巾',generation_response_text='')],Path(self.tmp.name)/'pack')
+            dict(**common,trial_id=3,condition='towel',submitted_segment_count=0,object_name='毛巾',generation_response_text='')],Path(self.tmp.name)/'pack')
         self.m=read(self.folder/'manifest.json')
         self.a=read(self.folder/'rater_A.json');self.b=read(self.folder/'rater_B.json')
         for name,rater in [('synthetic_A',self.a),('synthetic_B',self.b)]:
@@ -31,6 +34,25 @@ class CodingTests(unittest.TestCase):
         self.assertEqual(split_ideas('用途； ;第二\n第三'),['用途','第二','第三'])
         self.assertEqual(pending_outcome('')['coding_status'],'pending_human_review')
         self.assertIsNone(pending_outcome('')['fluency'])
+    def test_rejects_synthetic_mixed_short_and_incomplete_sources(self):
+        source=self.m['private_linkage'][0]['source']
+        for patch in ({'run_mode':'demo'},{'run_mode':'qa'},{'run_mode':'sim'},{'synthetic_fixture':'True'},
+                      {'run_mode':None},{'generation_response_text':None},{'requested_duration_s':2},
+                      {'submitted_segment_count':1},{'object_name':'毛巾'},{'originality':2}):
+            folder=Path(self.tmp.name)/'bad'
+            with self.assertRaises(ValueError):pack([source,{**source,**patch}],folder)
+            self.assertFalse(folder.exists())
+        csv_record={k:str(v) for k,v in source.items()}
+        pack([csv_record],Path(self.tmp.name)/'valid_csv')
+
+    def test_rejects_damaged_linkage_and_source(self):
+        for key,value in [('subject_id',444),('run_mode','demo'),('generation_response_text','一；二；三；四')]:
+            m=copy.deepcopy(self.m)
+            m['private_linkage'][0]['source'][key]=value
+            with self.assertRaises(ValueError):score(m,self.a,self.b)
+        self.m['private_linkage'].pop()
+        with self.assertRaises(ValueError):score(self.m,self.a,self.b)
+
     def test_independent_metrics_and_empty(self):
         result=score(self.m,self.a,self.b)
         brick=result['metrics'][0];blank=result['metrics'][1]

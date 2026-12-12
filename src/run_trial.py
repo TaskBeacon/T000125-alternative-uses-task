@@ -6,6 +6,7 @@ def run_trial(win,kb,settings,condition,stim_bank,trigger_runtime,block_id=None,
     trial_id=next_trial_id()
     object_name=settings.object_names[condition]
     row=dict(trial_id=trial_id,block_id=block_id,block_idx=block_idx,condition=condition,
+             subject_id=settings.subject_id,run_mode=settings.run_mode,schedule_seed=settings.block_seed[0],
              object_name=object_name,requested_duration_s=settings.generation_duration,
              synthetic_fixture=bool(getattr(settings,'synthetic_fixture',False)))
     ready=StimUnit('ready',win,kb,runtime=trigger_runtime).add_stim(stim_bank.get('ready'))

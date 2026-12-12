@@ -32,12 +32,17 @@ Native wait screens have no onset marker API and export phase timestamps only. M
 
 ## 7. Architecture Decisions (Auditability)
 
-main.py owns normal PsyFlow setup, instruction, built-in condition block and persistence. run_trial.py uses next_trial_id, set_trial_context, StimUnit phase methods and to_dict. No drawing loop/timer/controller is implemented locally. src/utils.py only splits final text into candidates and returns pending coding fields. Offline scripts/coding.py implements task-specific anonymization, validation, adjudication and independent metrics. No browser app shell or framework in H repo. Reuse infrastructure only, not verbal-fluency or RNG paradigm logic.
+main.py owns normal PsyFlow setup, instruction, built-in condition block and persistence. run_trial.py uses next_trial_id, set_trial_context, StimUnit phase methods and to_dict. No drawing loop/timer/controller is implemented locally. src/utils.py validates the protocol, splits final text into candidates and returns pending coding fields. Offline scripts/coding.py implements task-specific anonymization, validation, adjudication and independent metrics. No browser app shell or framework in H repo. Reuse infrastructure only, not verbal-fluency or RNG paradigm logic.
 
 ## 8. Inference Log
 
 Chinese wording/objects, three-item session, seed, geometry, whole-window editable buffer, separators, final incomplete segment policy, readiness/break screens and 1s neutral save phase are original pragmatic adaptations. 120s is directly taken from source training duration, not source 4min assessment. Offline double-blind-to-identity two-rater pack improves procedural blinding; it is not a randomized double-blind experiment. Original category codebook and feasibility thresholds need preregistration, cultural/language piloting and real rater training. No norms, actual ratings, pilot sample, ICC or validity are invented. Semantic originality is human rating, not lexical novelty or response count.
 
-Framework contract note: strict simulation rejects empty valid-key lists. Return is therefore registered as an editing event but never terminates generation; hit only means a Return key was seen, not a valid use or correct/creative answer. Text, not this key, is scored offline.
+Native framework contract note: strict simulation rejects empty valid-key lists. Return is therefore registered as an editing event but never terminates generation; hit only means a Return key was seen, not a valid use or correct/creative answer. Text, not this key, is scored offline.
 
 Validation repair: each item rebuilds its editor via StimBank.rebuild to reset caret as well as text. Shared PsyFlow43e52fb splits multi-character input into native single-codepoint insertions,repairing confirmed caret/style corruption. No task-local input engine.
+
+
+### December 2026 audit
+
+The web task uses a multiline editor with an empty response key list during generation. The browser receives Enter for editing because the shared stage runner cancels default handling for any registered response key. The stage lasts 120 seconds and captures the complete final buffer. Return events and conditional marker 21 are native-only. Use generation onset and saved onset to compare windows. Both implementations preserve the fixed object plan and the recorded schedule seed. Research coding validates the run mode, source record and linkage before scoring.

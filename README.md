@@ -7,7 +7,7 @@
 | URL / Repository | https://github.com/TaskBeacon/T000125-alternative-uses-task |
 | Short Description | Timed generation of unusual feasible uses, followed by independent manual coding |
 | Created By | TaskBeacon |
-| Date Updated | 2026-08-31 |
+| Date Updated | 2026-12-12 |
 | PsyFlow Version | Installed development runtime; required native StimUnit/TextBox2 APIs |
 | PsychoPy Version | 2025.2.4 validation environment |
 | Modality | Behavioral, keyboard text entry |
@@ -66,6 +66,8 @@ Settings are from `config/config.yaml`.
 |---|---|
 | subject_id | Three-digit study code101–999; no names requested |
 
+Every row carries subject_id, run_mode and schedule_seed. Human runs require the three-object, 120-second version and an initially blank editor. The research coding utility validates the source fields and private linkage. Legacy manifests without the full source digest require the original software version.
+
 ### b. Window Settings
 
 | Parameter | Value |
@@ -112,8 +114,8 @@ The task uses the120s duration of the typed training procedure in Stevenson et a
 
 Offline coding uses two independent raters blinded to participant identity and group labels through separately shuffled anonymous item packs. Validity,semantic duplicates,categories,originality1–5 and feasibility1–5 are reviewed. Structural disagreements or rating differences exceeding one point require a third-person decision. Fluency,originality,flexibility and feasibility are reported separately according to the frozen codebook; no estimates are substituted for missing human ratings. Empty trials retain pending status until reviewed. All checked-in response and rating fixtures are synthetic software tests,not pilot evidence.
 
-Return is recorded only as a nonterminating editing key. Framework generation_hit does not indicate a valid use or correctness. Semicolons are the portable separator; native Return can add newline while the browser single-line field ignores newline.
+Return is recorded only as a nonterminating editing key. Framework generation_hit does not indicate a valid use or correctness. The browser companion uses a multiline editor. It leaves Enter to the browser for editing and records the final text without logging individual Return events.
 
-Marker21 is conditional: emitted at deadline only when no Return editing key occurred. The native close timestamp and next saved onset30 mark the window boundary on all completed trials.
+Native marker 21 is emitted at deadline only when no Return editing key occurred. The native close timestamp and next saved onset30 mark the window boundary on all completed trials.
 
 Dependency: use PsyFlow commit43e52fbfb5900e894d51ee7551cae971bb01f34e or later with the multi-character TextBox2 commit fix. Native text events,mid-text insertion,backspace and reset are verified; the headless desktop cannot provide OS IME validation. Check the target machine input method before collecting data.

@@ -14,7 +14,13 @@ Both raters attest independence and identity blinding. Disagreement on valid, du
 
 Four metrics are separate, per object: fluency=count of valid unique ideas with mean/adjudicated feasibility>=3; originality=mean originality of those eligible ideas; flexibility=number of their categories; feasibility=mean feasibility of all valid unique ideas, also report feasible_proportion. Zero eligible ideas yields fluency0/flexibility0 and originality=null; no valid unique ideas yields feasibility=null. No sum, percentile, norm or clinical interpretation. Online fields remain null/pending even for blank buffers until this workflow runs.
 
-Commands (run from task root):
+### Preparing a research pack
+
+Use reduced rows with run_mode=human, synthetic_fixture=false, a three-digit study code, trial ID, schedule seed, matching object label and requested duration of 120 seconds. Preserve the exported segment count and pending status. A valid blank is the empty string. A missing buffer fails validation. A synthetically filled or unidentified row rejects the entire import. The command supports one or more object records, including a subset for a documented analysis.
+
+The private manifest now stores a digest of the entire source row as well as its text. The scorer verifies the linkage, source and reconstructed candidate list before processing ratings. These checks detect accidental changes and cannot authenticate the data source. Legacy packs lack the new digest. Keep their original version with their source records and original ratings for reproducibility. Use new packs only with verified current exports.
+
+### Commands from the task root
 
 ```powershell
 python scripts/coding.py pack --input outputs/human/session.csv --out coding_private/session

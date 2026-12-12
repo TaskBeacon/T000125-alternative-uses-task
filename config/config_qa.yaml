@@ -68,14 +68,14 @@ stimuli:
       请描述怎样使用，不要只列出物品的特征，也不要重复同一种用途。
 
 
-      每件物品有两分钟。请把每种用途写清楚，用分号“；”隔开。
+      每件物品有两秒。请把每种用途写清楚，用分号“；”隔开。
 
       计时期间可以修改，时间到后会自动保存当前文字。
 
       没有想法时可以留空；不会显示对错或创造力分数。
 
 
-      请先确认已切换到可用的中文输入法。共三件物品，中间可以休息。
+      请先确认已切换到可用的中文输入法。本次为合成测试，共两件物品，中间可以休息。
 
       请勿填写姓名或其他个人信息。按空格键继续。'
     color: black
@@ -90,7 +90,7 @@ stimuli:
     text: '下一件物品
 
 
-      准备好后按空格键开始两分钟的用途生成。'
+      准备好后按空格键开始两秒的用途生成。'
     color: black
     height: 28
     wrapWidth: 1080
@@ -120,7 +120,7 @@ stimuli:
   entry_hint:
     type: text
     font: SimHei
-    text: 不同用途用分号隔开；两分钟后自动保存当前文字
+    text: 不同用途用分号隔开；两秒后自动保存当前文字
     color: black
     height: 22
     wrapWidth: 1080
@@ -192,6 +192,9 @@ qa:
   acceptance_criteria:
     required_columns:
     - trial_id
+    - subject_id
+    - run_mode
+    - schedule_seed
     - condition
     - generation_response_text
     - submitted_segment_count

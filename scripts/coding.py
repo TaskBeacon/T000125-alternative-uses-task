@@ -14,7 +14,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.utils import split_ideas
+from src.utils import OBJECT_NAMES, split_ideas
 
 CATEGORIES=['support_weight','construction','container','protection','cleaning','clothing',
             'play_art','sound_signal','tool','decoration','gardening','other']
@@ -26,20 +26,51 @@ def read(path):
 def write(path,payload):
     Path(path).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
+def _validate_source(row):
+    """Accept a reduced research export in either JSON or CSV representation."""
+    synthetic = row.get('synthetic_fixture')
+    if row.get('run_mode') != 'human' or not (synthetic is False or synthetic in ('false', 'False')):
+        raise ValueError('Only identified human exports can enter research coding')
+    subject = str(row.get('subject_id', ''))
+    if not subject.isascii() or not subject.isdigit() or len(subject)!=3 or not 101<=int(subject)<=999:
+        raise ValueError('Expected an anonymous study code from 101 to 999')
+    condition = row.get('condition')
+    if condition not in OBJECT_NAMES or row.get('object_name') != OBJECT_NAMES[condition]:
+        raise ValueError('Object and condition disagree')
+    text = row.get('generation_response_text')
+    if not isinstance(text,str):
+        raise ValueError('Missing buffer. A deliberately blank buffer must be an empty string')
+    if (row.get('coding_status')!='pending_human_review'
+            or str(row.get('submitted_segment_count'))!=str(len(split_ideas(text)))
+            or any(row.get(field) not in ('',None) for field in ('fluency','originality','flexibility','feasibility'))):
+        raise ValueError('Expected an unscored export with matching segment count')
+    if (str(row.get('requested_duration_s')) not in ('120','120.0')
+            or not str(row.get('trial_id','')).isdigit() or not str(row.get('schedule_seed','')).isdigit()):
+        raise ValueError('Missing trial metadata or wrong text window')
+
+
+def _digest(row):
+    return hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def _item(item_id,row):
+    ideas = split_ideas(row['generation_response_text'])
+    return dict(item_id=item_id,object_name=row['object_name'],
+                responses=[dict(response_id=i,text=idea) for i,idea in enumerate(ideas,1)])
+
+
 def pack(rows,outdir):
     """Opaque IDs omit demographic, condition/group, time and source participant IDs."""
-    out=Path(outdir)
-    out.mkdir(parents=True,exist_ok=False)
+    if not rows:raise ValueError('No objects to code')
     items=[];linkage=[]
     for row in rows:
-        text=row['generation_response_text']
-        if text is None:text=''
-        if not isinstance(text,str):raise ValueError('response text must be a string')
+        _validate_source(row)
         item_id=secrets.token_hex(12)
-        responses=[dict(response_id=i+1,text=idea) for i,idea in enumerate(split_ideas(text))]
-        item=dict(item_id=item_id,object_name=row['object_name'],responses=responses)
-        items.append(item)
-        linkage.append(dict(item_id=item_id,source=row,sha256=hashlib.sha256(text.encode()).hexdigest()))
+        items.append(_item(item_id,row))
+        linkage.append(dict(item_id=item_id,source=row,sha256=hashlib.sha256(row['generation_response_text'].encode()).hexdigest(),
+                            source_sha256=_digest(row)))
+    out=Path(outdir)
+    out.mkdir(parents=True,exist_ok=False)
     write(out/'manifest.json',dict(schema='aut125-v1',items=items,private_linkage=linkage))
     for label in ('A','B'):
         rated=[]
@@ -94,6 +125,17 @@ def validate_rater(manifest,rater):
     return actual
 
 def score(manifest,a,b,adjudication=None):
+    links=_index(manifest.get('private_linkage',[]),'item_id')
+    items=_index(manifest['items'],'item_id')
+    if not items or links.keys()!=items.keys():
+        raise ValueError('Manifest has missing or unexpected private linkage')
+    for item_id,link in links.items():
+        source=link['source']
+        _validate_source(source)
+        if (link.get('source_sha256')!=_digest(source)
+                or link.get('sha256')!=hashlib.sha256(source['generation_response_text'].encode()).hexdigest()
+                or _item(item_id,source)!=items[item_id]):
+            raise ValueError('Source record, manifest, or linkage has changed')
     ra=validate_rater(manifest,a);rb=validate_rater(manifest,b)
     aid=a['rater_id'].strip().casefold();bid=b['rater_id'].strip().casefold()
     if aid==bid:raise ValueError('two distinct raters are required')
